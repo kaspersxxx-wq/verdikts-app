@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "verdikts.eu",
+    "slug": "verdikts",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "bundleIdentifier": "eu.verdikts.app",
+      "buildNumber": "1",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "Face ID tiek izmantots, lai aizsargātu tavu kontu un dokumentus aplikācijā.",
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDevelopmentRegion": "lv"
+      },
+      "config": {
+        "usesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "eu.verdikts.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#0f1724"
+      }
+    },
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0f1724"
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "color": "#c9a227"
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Face ID tiek izmantots, lai aizsargātu tavu kontu un dokumentus aplikācijā."
+        }
+      ],
+      "expo-secure-store"
+    ]
+  }
+}
