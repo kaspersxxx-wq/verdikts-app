@@ -34,15 +34,32 @@ const L: Record<string, string[]> = {
   de: ['Start','Dokumente','Firmen','Fragen','Konto','Mit Face ID entsperren','Abbrechen','Kein Internet — Daten evtl. veraltet','Laden fehlgeschlagen. Internet prüfen.','Erneut versuchen'],
   fr: ['Accueil','Documents','Sociétés','Question','Compte','Déverrouiller avec Face ID','Annuler','Pas d’internet — données peut-être obsolètes','Échec du chargement. Vérifiez internet.','Réessayer'],
   es: ['Inicio','Documentos','Empresas','Preguntar','Cuenta','Desbloquear con Face ID','Cancelar','Sin internet — datos quizá desactualizados','No se pudo cargar. Revisa internet.','Reintentar'],
+  fi: ['Etusivu','Asiakirjat','Yritykset','Kysy','Tili','Avaa Face ID:llä','Peruuta','Ei internetiä — tiedot voivat olla vanhoja','Lataus epäonnistui. Tarkista internet.','Yritä uudelleen'],
+  sv: ['Hem','Dokument','Företag','Fråga','Konto','Lås upp med Face ID','Avbryt','Inget internet — data kan vara inaktuella','Kunde inte laddas. Kontrollera internet.','Försök igen'],
+  nb: ['Hjem','Dokumenter','Selskaper','Spør','Konto','Lås opp med Face ID','Avbryt','Ingen internett — data kan være utdaterte','Kunne ikke laste. Sjekk internett.','Prøv igjen'],
+  da: ['Hjem','Dokumenter','Virksomheder','Spørg','Konto','Lås op med Face ID','Annuller','Intet internet — data kan være forældede','Kunne ikke indlæse. Tjek internettet.','Prøv igen'],
+  it: ['Home','Documenti','Aziende','Chiedi','Account','Sblocca con Face ID','Annulla','Nessuna connessione — dati forse non aggiornati','Caricamento non riuscito. Controlla internet.','Riprova'],
+  pt: ['Início','Documentos','Empresas','Perguntar','Conta','Desbloquear com Face ID','Cancelar','Sem internet — dados podem estar desatualizados','Não foi possível carregar. Verifique a internet.','Tentar novamente'],
+  nl: ['Start','Documenten','Bedrijven','Vragen','Account','Ontgrendel met Face ID','Annuleren','Geen internet — gegevens kunnen verouderd zijn','Laden mislukt. Controleer internet.','Opnieuw proberen'],
+  cs: ['Domů','Dokumenty','Firmy','Zeptat se','Účet','Odemknout Face ID','Zrušit','Bez internetu — data mohou být zastaralá','Nepodařilo se načíst. Zkontrolujte internet.','Zkusit znovu'],
+  sl: ['Domov','Dokumenti','Podjetja','Vprašaj','Račun','Odkleni s Face ID','Prekliči','Ni interneta — podatki so morda zastareli','Nalaganje ni uspelo. Preverite internet.','Poskusi znova'],
+  sk: ['Domov','Dokumenty','Firmy','Opýtať sa','Účet','Odomknúť Face ID','Zrušiť','Bez internetu — údaje môžu byť zastarané','Nepodarilo sa načítať. Skontrolujte internet.','Skúsiť znova'],
+  hr: ['Početna','Dokumenti','Tvrtke','Pitaj','Račun','Otključaj s Face ID','Odustani','Nema interneta — podaci mogu biti zastarjeli','Učitavanje nije uspjelo. Provjerite internet.','Pokušaj ponovno'],
+  hu: ['Kezdőlap','Dokumentumok','Cégek','Kérdés','Fiók','Feloldás Face ID-val','Mégse','Nincs internet — az adatok elavultak lehetnek','Nem sikerült betölteni. Ellenőrizd az internetet.','Újra'],
+  ro: ['Acasă','Documente','Companii','Întreabă','Cont','Deblochează cu Face ID','Anulează','Fără internet — datele pot fi învechite','Nu s-a putut încărca. Verifică internetul.','Încearcă din nou'],
+  bg: ['Начало','Документи','Фирми','Попитай','Профил','Отключи с Face ID','Отказ','Няма интернет — данните може да са остарели','Неуспешно зареждане. Проверете интернета.','Опитай пак'],
+  el: ['Αρχική','Έγγραφα','Εταιρείες','Ρώτα','Λογαριασμός','Ξεκλείδωμα με Face ID','Άκυρο','Χωρίς internet — τα δεδομένα ίσως είναι παλιά','Αποτυχία φόρτωσης. Ελέγξτε το internet.','Δοκιμή ξανά'],
+  mt: ['Dar','Dokumenti','Kumpaniji','Staqsi','Kont','Iftaħ b\'Face ID','Ikkanċella','M\'hemmx internet — id-data tista\' tkun antika','Ma setax jitgħabba. Iċċekkja l-internet.','Erġa\' pprova'],
+  ga: ['Baile','Doiciméid','Comhlachtaí','Fiafraigh','Cuntas','Díghlasáil le Face ID','Cealaigh','Gan idirlíon — d\'fhéadfadh sonraí a bheith as dáta','Níorbh fhéidir lódáil. Seiceáil an t-idirlíon.','Bain triail eile as'],
 };
 const TX = L[LANG] || L.en;
 
 const TABS = [
-  {key: 'home', label: TX[0], path: '/', icon: '⚖️'},
-  {key: 'dok', label: TX[1], path: '/dokumenti', icon: '📄'},
-  {key: 'uz', label: TX[2], path: '/uznemums', icon: '🏢'},
-  {key: 'ask', label: TX[3], path: '/jautajums', icon: '💬'},
-  {key: 'konts', label: TX[4], path: '/konts', icon: '👤'},
+  {key: 'home', i: 0, label: TX[0], path: '/', icon: '⚖️'},
+  {key: 'dok', i: 1, label: TX[1], path: '/dokumenti', icon: '📄'},
+  {key: 'uz', i: 2, label: TX[2], path: '/uznemums', icon: '🏢'},
+  {key: 'ask', i: 3, label: TX[3], path: '/jautajums', icon: '💬'},
+  {key: 'konts', i: 4, label: TX[4], path: '/konts', icon: '👤'},
 ];
 
 Notifications.setNotificationHandler({
@@ -58,6 +75,10 @@ const BRIDGE = `
       lock: function(on){ window.ReactNativeWebView.postMessage(JSON.stringify({type:'lock', on:!!on})); }
     };
     document.documentElement.classList.add('in-app');
+    var vxL = '';
+    function vxLang(){ try { var l = (document.documentElement.getAttribute('lang') || '').toLowerCase().split('-')[0]; if (l && l !== vxL) { vxL = l; window.ReactNativeWebView.postMessage(JSON.stringify({type:'lang', lang:l})); } } catch(e){} }
+    try { new MutationObserver(vxLang).observe(document.documentElement, {attributes:true, attributeFilter:['lang']}); } catch(e){}
+    document.addEventListener('DOMContentLoaded', vxLang); window.addEventListener('load', vxLang); setTimeout(vxLang, 1500);
   })(); true;`;
 
 export default function App() {
@@ -67,12 +88,15 @@ export default function App() {
   const [locked, setLocked] = useState(false);
   const [lockOn, setLockOn] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [lang, setLang] = useState(LANG);
+  const T = L[lang] || L.en;
+  const tRef = useRef(T); tRef.current = T;
 
   useEffect(() => NetInfo.addEventListener(s => setOnline(!!s.isConnected)), []);
 
   // Face ID / Touch ID — ja lietotājs ieslēdzis aizsardzību
   const unlock = useCallback(async () => {
-    const r = await LocalAuthentication.authenticateAsync({promptMessage: TX[5], cancelLabel: TX[6]});
+    const r = await LocalAuthentication.authenticateAsync({promptMessage: tRef.current[5], cancelLabel: tRef.current[6]});
     if (r.success) setLocked(false);
   }, []);
   useEffect(() => {
@@ -89,6 +113,7 @@ export default function App() {
 
   const onMessage = async (e: WebViewMessageEvent) => {
     let m: any; try { m = JSON.parse(e.nativeEvent.data); } catch { return; }
+    if (m.type === 'lang' && typeof m.lang === 'string') { const l = m.lang === 'no' || m.lang === 'nn' ? 'nb' : m.lang; if (L[l]) setLang(l); }
     if (m.type === 'share') await Share.share({message: String(m.text || ''), title: String(m.title || 'verdikts.eu')});
     if (m.type === 'lock') {
       if (m.on) { const ok = await LocalAuthentication.hasHardwareAsync(); if (!ok) return; }
@@ -136,14 +161,14 @@ export default function App() {
   if (locked) return (
     <SafeAreaView style={[s.fill, s.center, {backgroundColor: INK}]}>
       <Text style={s.lockT}>🔒 verdikts.eu</Text>
-      <Pressable style={s.btn} onPress={unlock}><Text style={s.btnT}>{TX[5]}</Text></Pressable>
+      <Pressable style={s.btn} onPress={unlock}><Text style={s.btnT}>{T[5]}</Text></Pressable>
     </SafeAreaView>
   );
 
   return (
     <SafeAreaView style={[s.fill, {backgroundColor: INK}]}>
       <StatusBar style="light" />
-      {!online && <View style={s.off}><Text style={s.offT}>{TX[7]}</Text></View>}
+      {!online && <View style={s.off}><Text style={s.offT}>{T[7]}</Text></View>}
       <View style={s.fill}>
         <WebView
           ref={web}
@@ -159,8 +184,8 @@ export default function App() {
           domStorageEnabled
           applicationNameForUserAgent="verdikts-app/1.0"
           renderError={() => (
-            <View style={[s.fill, s.center]}><Text style={s.offT}>{TX[8]}</Text>
-              <Pressable style={s.btn} onPress={() => web.current?.reload()}><Text style={s.btnT}>{TX[9]}</Text></Pressable></View>
+            <View style={[s.fill, s.center]}><Text style={s.offT}>{T[8]}</Text>
+              <Pressable style={s.btn} onPress={() => web.current?.reload()}><Text style={s.btnT}>{T[9]}</Text></Pressable></View>
           )}
         />
         {loading && <View style={[StyleSheet.absoluteFill, s.center, {backgroundColor: INK}]}><ActivityIndicator color={GOLD} size="large" /></View>}
@@ -169,7 +194,7 @@ export default function App() {
         {TABS.map(t => (
           <Pressable key={t.key} style={s.tab} onPress={() => go(t)} accessibilityRole="tab" accessibilityState={{selected: tab === t.key}}>
             <Text style={s.ico}>{t.icon}</Text>
-            <Text style={[s.lbl, tab === t.key && {color: GOLD}]}>{t.label}</Text>
+            <Text style={[s.lbl, tab === t.key && {color: GOLD}]}>{T[t.i]}</Text>
           </Pressable>
         ))}
       </View>
