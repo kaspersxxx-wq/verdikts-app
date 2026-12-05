@@ -16,12 +16,33 @@ const HOST = 'https://verdikts.eu';
 const GOLD = '#c9a227';
 const INK = '#0f1724';
 
+// Tālruņa valoda → lietotne un vietne atveras tajā valodā (citādi angliski)
+const LANGS = ['lv','en','ru','lt','et','uk','pl','de','fi','sv','nb','da','fr','es','it','pt','nl','cs','sl','sk','hr','hu','ro','bg','el','mt','ga'];
+let DEV = 'en';
+try { DEV = String(Intl.DateTimeFormat().resolvedOptions().locale || 'en').toLowerCase().split(/[-_]/)[0]; } catch {}
+if (DEV === 'no' || DEV === 'nn') DEV = 'nb';
+const LANG = LANGS.includes(DEV) ? DEV : 'en';
+const L: Record<string, string[]> = {
+  // Sākums, Dokumenti, Uzņēmumi, Jautāt, Konts, Atbloķēt ar Face ID, Atcelt, Nav interneta, Neizdevās ielādēt, Mēģināt vēlreiz
+  lv: ['Sākums','Dokumenti','Uzņēmumi','Jautāt','Konts','Atbloķēt ar Face ID','Atcelt','Nav interneta — dati var būt novecojuši','Neizdevās ielādēt. Pārbaudi internetu.','Mēģināt vēlreiz'],
+  en: ['Home','Documents','Companies','Ask','Account','Unlock with Face ID','Cancel','No internet — data may be outdated','Could not load. Check your internet.','Try again'],
+  ru: ['Главная','Документы','Компании','Спросить','Аккаунт','Разблокировать Face ID','Отмена','Нет интернета — данные могут быть устаревшими','Не удалось загрузить. Проверьте интернет.','Повторить'],
+  lt: ['Pradžia','Dokumentai','Įmonės','Klausti','Paskyra','Atrakinti su Face ID','Atšaukti','Nėra interneto — duomenys gali būti pasenę','Nepavyko įkelti. Patikrinkite internetą.','Bandyti dar kartą'],
+  et: ['Avaleht','Dokumendid','Ettevõtted','Küsi','Konto','Ava Face ID-ga','Tühista','Internetti pole — andmed võivad olla vananenud','Laadimine ebaõnnestus. Kontrolli internetti.','Proovi uuesti'],
+  uk: ['Головна','Документи','Компанії','Запитати','Акаунт','Розблокувати Face ID','Скасувати','Немає інтернету — дані можуть бути застарілими','Не вдалося завантажити. Перевірте інтернет.','Спробувати ще'],
+  pl: ['Start','Dokumenty','Firmy','Zapytaj','Konto','Odblokuj Face ID','Anuluj','Brak internetu — dane mogą być nieaktualne','Nie udało się wczytać. Sprawdź internet.','Spróbuj ponownie'],
+  de: ['Start','Dokumente','Firmen','Fragen','Konto','Mit Face ID entsperren','Abbrechen','Kein Internet — Daten evtl. veraltet','Laden fehlgeschlagen. Internet prüfen.','Erneut versuchen'],
+  fr: ['Accueil','Documents','Sociétés','Question','Compte','Déverrouiller avec Face ID','Annuler','Pas d’internet — données peut-être obsolètes','Échec du chargement. Vérifiez internet.','Réessayer'],
+  es: ['Inicio','Documentos','Empresas','Preguntar','Cuenta','Desbloquear con Face ID','Cancelar','Sin internet — datos quizá desactualizados','No se pudo cargar. Revisa internet.','Reintentar'],
+};
+const TX = L[LANG] || L.en;
+
 const TABS = [
-  {key: 'home', label: 'Sākums', path: '/', icon: '⚖️'},
-  {key: 'dok', label: 'Dokumenti', path: '/dokumenti', icon: '📄'},
-  {key: 'uz', label: 'Uzņēmumi', path: '/uznemums', icon: '🏢'},
-  {key: 'ask', label: 'Jautāt', path: '/jautajums', icon: '💬'},
-  {key: 'konts', label: 'Konts', path: '/konts', icon: '👤'},
+  {key: 'home', label: TX[0], path: '/', icon: '⚖️'},
+  {key: 'dok', label: TX[1], path: '/dokumenti', icon: '📄'},
+  {key: 'uz', label: TX[2], path: '/uznemums', icon: '🏢'},
+  {key: 'ask', label: TX[3], path: '/jautajums', icon: '💬'},
+  {key: 'konts', label: TX[4], path: '/konts', icon: '👤'},
 ];
 
 Notifications.setNotificationHandler({
@@ -51,7 +72,7 @@ export default function App() {
 
   // Face ID / Touch ID — ja lietotājs ieslēdzis aizsardzību
   const unlock = useCallback(async () => {
-    const r = await LocalAuthentication.authenticateAsync({promptMessage: 'Atbloķēt verdikts.eu', cancelLabel: 'Atcelt'});
+    const r = await LocalAuthentication.authenticateAsync({promptMessage: TX[5], cancelLabel: TX[6]});
     if (r.success) setLocked(false);
   }, []);
   useEffect(() => {
@@ -115,18 +136,18 @@ export default function App() {
   if (locked) return (
     <SafeAreaView style={[s.fill, s.center, {backgroundColor: INK}]}>
       <Text style={s.lockT}>🔒 verdikts.eu</Text>
-      <Pressable style={s.btn} onPress={unlock}><Text style={s.btnT}>Atbloķēt ar Face ID</Text></Pressable>
+      <Pressable style={s.btn} onPress={unlock}><Text style={s.btnT}>{TX[5]}</Text></Pressable>
     </SafeAreaView>
   );
 
   return (
     <SafeAreaView style={[s.fill, {backgroundColor: INK}]}>
       <StatusBar style="light" />
-      {!online && <View style={s.off}><Text style={s.offT}>Nav interneta — dati var būt novecojuši</Text></View>}
+      {!online && <View style={s.off}><Text style={s.offT}>{TX[7]}</Text></View>}
       <View style={s.fill}>
         <WebView
           ref={web}
-          source={{uri: HOST + '/?app=ios'}}
+          source={{uri: HOST + '/?app=ios&lang=' + LANG}}
           injectedJavaScriptBeforeContentLoaded={BRIDGE}
           onMessage={onMessage}
           onShouldStartLoadWithRequest={onShould}
@@ -138,8 +159,8 @@ export default function App() {
           domStorageEnabled
           applicationNameForUserAgent="verdikts-app/1.0"
           renderError={() => (
-            <View style={[s.fill, s.center]}><Text style={s.offT}>Neizdevās ielādēt. Pārbaudi internetu.</Text>
-              <Pressable style={s.btn} onPress={() => web.current?.reload()}><Text style={s.btnT}>Mēģināt vēlreiz</Text></Pressable></View>
+            <View style={[s.fill, s.center]}><Text style={s.offT}>{TX[8]}</Text>
+              <Pressable style={s.btn} onPress={() => web.current?.reload()}><Text style={s.btnT}>{TX[9]}</Text></Pressable></View>
           )}
         />
         {loading && <View style={[StyleSheet.absoluteFill, s.center, {backgroundColor: INK}]}><ActivityIndicator color={GOLD} size="large" /></View>}
