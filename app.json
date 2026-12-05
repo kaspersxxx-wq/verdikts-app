@@ -8,10 +8,14 @@
     "userInterfaceStyle": "dark",
     "ios": {
       "bundleIdentifier": "eu.verdikts.app",
-      "buildNumber": "1",
+      "buildNumber": "2",
       "supportsTablet": false,
       "infoPlist": {
         "NSFaceIDUsageDescription": "Face ID tiek izmantots, lai aizsargātu tavu kontu un dokumentus aplikācijā.",
+        "NSCameraUsageDescription": "Kamera tiek izmantota tikai tad, kad tu pats nofotografē dokumentu (piemēram, lēmumu vai sodu), lai to pievienotu sūdzībai vai jautājumam.",
+        "NSPhotoLibraryUsageDescription": "Galerija tiek izmantota tikai tad, kad tu pats izvēlies dokumenta foto, lai to pievienotu sūdzībai vai jautājumam.",
+        "NSPhotoLibraryAddUsageDescription": "Lai saglabātu sagatavotos dokumentus tavā galerijā, ja tu to izvēlies.",
+        "NSMicrophoneUsageDescription": "Mikrofons tiek izmantots tikai tad, ja tu pats ieraksti video vai balss ziņu, ko pievieno dokumentam.",
         "ITSAppUsesNonExemptEncryption": false,
         "CFBundleDevelopmentRegion": "lv"
       },
@@ -21,11 +25,12 @@
     },
     "android": {
       "package": "eu.verdikts.app",
-      "versionCode": 1,
+      "versionCode": 2,
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon.png",
         "backgroundColor": "#0f1724"
-      }
+      },
+      "permissions": ["CAMERA"]
     },
     "splash": {
       "image": "./assets/splash-icon.png",
