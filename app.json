@@ -2,7 +2,7 @@
   "expo": {
     "name": "verdikts.eu",
     "slug": "verdikts",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
@@ -17,7 +17,37 @@
         "NSPhotoLibraryAddUsageDescription": "Lai saglabātu sagatavotos dokumentus tavā galerijā, ja tu to izvēlies.",
         "NSMicrophoneUsageDescription": "Mikrofons tiek izmantots tikai tad, ja tu pats ieraksti video vai balss ziņu, ko pievieno dokumentam.",
         "ITSAppUsesNonExemptEncryption": false,
-        "CFBundleDevelopmentRegion": "lv"
+        "CFBundleDevelopmentRegion": "lv",
+        "CFBundleLocalizations": [
+          "lv",
+          "en",
+          "lt",
+          "et",
+          "ru",
+          "uk",
+          "pl",
+          "de",
+          "fi",
+          "sv",
+          "nb",
+          "da",
+          "fr",
+          "es",
+          "it",
+          "pt",
+          "nl",
+          "cs",
+          "sl",
+          "sk",
+          "hr",
+          "hu",
+          "ro",
+          "bg",
+          "el",
+          "mt",
+          "ga"
+        ],
+        "CFBundleAllowMixedLocalizations": true
       },
       "config": {
         "usesNonExemptEncryption": false
@@ -30,7 +60,9 @@
         "foregroundImage": "./assets/icon.png",
         "backgroundColor": "#0f1724"
       },
-      "permissions": ["CAMERA"]
+      "permissions": [
+        "CAMERA"
+      ]
     },
     "splash": {
       "image": "./assets/splash-icon.png",
